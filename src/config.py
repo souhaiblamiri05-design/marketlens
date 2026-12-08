@@ -1,17 +1,22 @@
 
+ASSET_METADATA = {
+    "AAPL": ("Apple", "equity", "USD"),
+    "MSFT": ("Microsoft", "equity", "USD"),
+    "NVDA": ("NVIDIA", "equity", "USD"),
+    "GOOGL": ("Alphabet", "equity", "USD"),
+    "AMZN": ("Amazon", "equity", "USD"),
+    "^GSPC": ("S&P 500", "index", "USD"),
+    "^IXIC": ("NASDAQ Composite", "index", "USD"),
+    "^GDAXI": ("DAX", "index", "EUR"),
+    "BTC-USD": ("Bitcoin", "crypto", "USD"),
+    "ETH-USD": ("Ethereum", "crypto", "USD"),
+    "GC=F": ("Gold Futures", "commodity", "USD"),
+    "CL=F": ("Crude Oil Futures", "commodity", "USD")
+}
+
 ASSETS = {
-    "AAPL": "Apple",
-    "MSFT": "Microsoft",
-    "NVDA": "NVIDIA",
-    "GOOGL": "Alphabet",
-    "AMZN": "Amazon",
-    "^GSPC": "S&P 500",
-    "^IXIC": "NASDAQ Composite",
-    "^GDAXI": "DAX",
-    "BTC-USD": "Bitcoin",
-    "ETH-USD": "Ethereum",
-    "GC=F": "Gold Futures",
-    "CL=F": "Crude Oil Futures"
+    symbol: metadata[0]
+    for symbol, metadata in ASSET_METADATA.items()
 }
 
 DEFAULT_PERIOD = "5y"
