@@ -1,0 +1,214 @@
+
+/* ==========================================
+   MARKETLENS — DESIGN SYSTEM
+   ========================================== */
+
+:root {
+    --background: #08090B;
+    --sidebar: #101216;
+    --panel: #15181D;
+    --border: #292E36;
+    --text: #F1F3F5;
+    --muted: #9299A5;
+    --blue: #4C8DFF;
+    --green: #22C58B;
+    --red: #F05252;
+}
+
+
+/* GLOBAL LAYOUT */
+
+.stApp {
+    background-color: var(--background);
+}
+
+.block-container {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+    padding-left: 2rem;
+    padding-right: 2rem;
+    max-width: 1800px;
+}
+
+
+/* TYPOGRAPHY */
+
+h1 {
+    font-size: 1.85rem !important;
+    font-weight: 650 !important;
+    letter-spacing: -0.8px;
+    color: var(--text);
+}
+
+h2 {
+    font-size: 1.15rem !important;
+    font-weight: 600 !important;
+}
+
+h3 {
+    font-size: 0.85rem !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.8px;
+    color: var(--text);
+}
+
+[data-testid="stCaptionContainer"] {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+
+/* SIDEBAR */
+
+[data-testid="stSidebar"] {
+    background-color: var(--sidebar);
+    border-right: 1px solid var(--border);
+}
+
+[data-testid="stSidebar"] h2 {
+    color: var(--text);
+    font-size: 1.2rem !important;
+    letter-spacing: 0.6px;
+}
+
+[data-testid="stSidebar"] h3 {
+    color: var(--muted);
+    font-size: 0.72rem !important;
+    letter-spacing: 1.2px;
+}
+
+[data-testid="stSidebar"] label {
+    font-size: 12px;
+}
+
+
+/* METRIC PANELS */
+
+[data-testid="stMetric"] {
+    background-color: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 16px 18px;
+    min-height: 110px;
+}
+
+[data-testid="stMetricLabel"] p {
+    color: var(--muted);
+    font-size: 11px !important;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+}
+
+[data-testid="stMetricValue"] {
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 27px !important;
+    font-weight: 600;
+    letter-spacing: -0.8px;
+}
+
+[data-testid="stMetricDelta"] {
+    font-family: "Consolas", monospace;
+    font-size: 12px;
+}
+
+
+/* FINANCIAL CHARTS */
+
+[data-testid="stPlotlyChart"] {
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    background-color: var(--sidebar);
+}
+
+
+/* DATA TABLES */
+
+[data-testid="stDataFrame"] {
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+
+/* BUTTONS */
+
+.stButton button,
+.stDownloadButton button {
+    background-color: var(--panel);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    font-size: 12px;
+    font-weight: 500;
+    transition: background-color 0.15s;
+}
+
+.stButton button:hover,
+.stDownloadButton button:hover {
+    background-color: #202630;
+    border-color: var(--blue);
+    color: var(--text);
+}
+
+
+/* INPUT CONTROLS */
+
+[data-baseweb="select"] > div {
+    background-color: var(--panel);
+    border-color: var(--border);
+    border-radius: 3px;
+}
+
+[data-testid="stRadio"] label {
+    font-size: 12px;
+}
+
+[data-testid="stCheckbox"] label {
+    font-size: 12px;
+}
+
+
+/* HEADER */
+
+[data-testid="stHeader"] {
+    background-color: var(--background);
+}
+
+
+/* SEPARATORS */
+
+hr {
+    border-color: var(--border) !important;
+    margin-top: 1rem !important;
+    margin-bottom: 1rem !important;
+}
+
+
+/* SCROLLBAR */
+
+::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+    background: #30363D;
+    border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #484F58;
+}
+
+
+/* REMOVE DECORATIVE SHADOWS */
+
+[data-testid="stMetric"],
+[data-testid="stPlotlyChart"],
+[data-testid="stDataFrame"] {
+    box-shadow: none !important;
+}

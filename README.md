@@ -25,11 +25,16 @@ asset classes:
 - Financial data quality validation
 - Structured logging and error handling
 - CSV data export
-
+- PostgreSQL relational database integration
+- Docker Compose infrastructure
+- SQLAlchemy and Psycopg database connectivity
+- Transactional batch upserts
+- Composite primary keys and database constraints
+- End-to-end ETL pipeline
+- Environment-based database configuration
 ### Planned
 
-- PostgreSQL database integration
-- Automated ETL pipeline
+
 - Financial performance and risk analytics
 - Interactive financial dashboard
 - Portfolio analysis
@@ -76,3 +81,37 @@ purposes only and does not provide financial advice.
 ## Project Status
 
 Under active development.
+
+
+## Database Setup
+
+Start the PostgreSQL database:
+
+    cp .env.example .env
+    docker compose up -d
+
+Configure the database credentials in `.env`
+before starting the container for the first time.
+
+Initialize the database schema:
+
+    python -m src.database.init_db
+
+Run the complete ETL pipeline:
+
+    python -m scripts.run_etl
+
+The pipeline extracts, transforms, validates,
+and loads financial market data into PostgreSQL.
+
+Existing observations are updated using upsert
+operations, preventing duplicate records.
+
+## Database Architecture
+
+- assets: Financial instrument metadata
+- market_prices: Historical daily OHLCV data
+
+The tables are connected through the instrument symbol.
+Historical observations are uniquely identified by
+the composite primary key (symbol, date).
